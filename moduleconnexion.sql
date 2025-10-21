@@ -1,0 +1,27 @@
+-- Active: 1753278632562@@127.0.0.1@3306@ModuleConnexion
+CREATE DATABASE ModuleConnexion;
+
+USE ModuleConnexion;
+
+CREATE TABLE User (
+    ID INT AUTO_INCREMENT PRIMARY KEY,
+    pseudo VARCHAR(50) NOT NULL,
+    lastname VARCHAR(100) NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    passwordHash VARCHAR(255) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE Note (
+    ID INT AUTO_INCREMENT PRIMARY KEY,
+    id_user INT,
+    title VARCHAR(255) NOT NULL,
+    content TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    Foreign Key (id_user) REFERENCES User(ID)
+    ON DELETE CASCADE
+);
+
+
